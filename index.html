@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn tập Giữa học kỳ 2 Toán 10 - Đề 1</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React & ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <!-- Babel -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- MathJax for LaTeX rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            startup: {
+                pageReady: () => {
+                    return MathJax.startup.defaultPageReady();
+                }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f3f4f6; }
+        .math-table td, .math-table th { border: 1px solid #d1d5db; padding: 0.5rem; text-align: center; }
+        .correct-text { text-decoration: underline; font-weight: bold; color: #16a34a; }
+        .wrong-text { color: #dc2626; text-decoration: line-through; }
+        
+        .bbt-table { width: 100%; border-collapse: collapse; text-align: center; font-family: "Times New Roman", Times, serif; font-size: 1.15rem; margin: 1.5rem 0; }
+        .bbt-table th, .bbt-table td { border: 1px solid #374151; padding: 0.75rem; }
+        .bbt-table .col-first { width: 120px; font-style: italic; font-weight: bold; border-right: 2px solid #374151; background-color: #f9fafb; }
+        .bbt-row-svg { height: 100px; padding: 0 !important; position: relative; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        // --- DATA ĐỀ 1 ---
+        const part1Data = [
+            {
+                id: 1,
+                question: "Bảng xét dấu nào sau đây là bảng xét dấu của tam thức $f(x)=-x^{2}-x+6?$",
+                options: [
+                    "A. $\\begin{array}{c|ccccccc} x & -\\infty & & -3 & & 2 & & +\\infty \\\\ \\hline f(x) & & - & 0 & + & 0 & - & \\end{array}$", 
+                    "B. $\\begin{array}{c|ccccccc} x & -\\infty & & -3 & & 2 & & +\\infty \\\\ \\hline f(x) & & + & 0 & - & 0 & + & \\end{array}$", 
+                    "C. $\\begin{array}{c|ccccccc} x & -\\infty & & -2 & & 3 & & +\\infty \\\\ \\hline f(x) & & - & 0 & + & 0 & - & \\end{array}$", 
+                    "D. $\\begin{array}{c|ccccccc} x & -\\infty & & -2 & & 3 & & +\\infty \\\\ \\hline f(x) & & + & 0 & - & 0 & + & \\end{array}$"
+                ],
+                correct: 0,
+                solution: "Tam thức $f(x)=-x^2-x+6$ có hai nghiệm là $x=-3$ và $x=2$.<br/>Hệ số $a = -1 < 0$. Áp dụng quy tắc \"trong trái, ngoài cùng\", ta có $f(x) > 0$ khi $x \\in (-3; 2)$ và $f(x) < 0$ khi $x \\in (-\\infty; -3) \\cup (2; +\\infty)$.<br/>Bảng xét dấu A là đúng."
+            },
+            {
+                id: 2,
+                question: "Bất phương trình nào sau đây có tập nghiệm là tập $\\mathbb{R}$?",
+                options: [
+                    "A. $x^{2}-x-2>0$.", 
+                    "B. $x^{2}-2x+1>0$.", 
+                    "C. $x^{2}-2x+1\\ge0$.", 
+                    "D. $-x^{2}+2x-1<0$."
+                ],
+                correct: 2,
+                solution: "Ta xét bất phương trình C: $x^2-2x+1 \\ge 0 \\Leftrightarrow (x-1)^2 \\ge 0$.<br/>Điều này luôn đúng với mọi $x \\in \\mathbb{R}$. Các đáp án còn lại đều không thỏa mãn với $x=1$ (hoặc với khoảng nghiệm khác)."
+            },
+            {
+                id: 3,
+                question: "Tìm tập xác định $\\mathcal{D}$ của hàm số $y=\\frac{2025x^{2}-1}{\\sqrt{3x^{2}-4x+1}}$",
+                options: [
+                    "A. $\\mathcal{D}=\\mathbb{R}\\setminus\\left\\{1;\\frac{1}{3}\\right\\}$", 
+                    "B. $\\mathcal{D}=\\left(\\frac{1}{3};1\\right)$", 
+                    "C. $\\mathcal{D}=\\left(-\\infty;\\frac{1}{3}\\right)\\cup(1;+\\infty)$", 
+                    "D. $\\mathcal{D}=\\left(-\\infty;\\frac{1}{3}\\right]\\cup[1;+\\infty)$"
+                ],
+                correct: 2,
+                solution: "Hàm số xác định khi biểu thức dưới dấu căn ở mẫu số phải lớn hơn hẳn 0:<br/>$3x^2-4x+1 > 0$. Tam thức có 2 nghiệm là $x=1$ và $x=\\frac{1}{3}$. Hệ số $a=3>0$ nên lấy khoảng ngoài: $x < \\frac{1}{3}$ hoặc $x > 1$.<br/>Vậy tập xác định là $\\mathcal{D}=\\left(-\\infty;\\frac{1}{3}\\right)\\cup(1;+\\infty)$."
+            },
+            {
+                id: 4,
+                question: "Trong một lớp học có 15 bạn nam và 17 bạn nữ. Có bao nhiêu cách chọn 1 bạn làm lớp trưởng?",
+                options: ["A. 17", "B. 32", "C. 30", "D. 15"],
+                correct: 1,
+                solution: "Tổng số học sinh trong lớp là $15 + 17 = 32$ học sinh.<br/>Việc chọn 1 bạn làm lớp trưởng có thể chọn từ 32 học sinh này, nên có 32 cách chọn."
+            },
+            {
+                id: 5,
+                question: "Trong một lớp học có 20 bạn học sinh, hỏi có bao nhiêu cách chọn ra một bạn để làm lớp trưởng và một bạn khác làm lớp phó?",
+                options: ["A. 39", "B. 380", "C. $20^{2}$", "D. 361"],
+                correct: 1,
+                solution: "Chọn 2 bạn từ 20 bạn và có phân biệt chức vụ (có thứ tự) là một chỉnh hợp chập 2 của 20 phần tử.<br/>Số cách là $A_{20}^2 = 20 \\times 19 = 380$ cách."
+            },
+            {
+                id: 6,
+                question: "Phương trình sau có bao nhiêu nghiệm $\\sqrt{x^{2}-1}=\\sqrt{1-x}$?",
+                options: ["A. 0", "B. Vô số nghiệm", "C. 1", "D. 2"],
+                correct: 3,
+                solution: "Điều kiện: $1-x \\ge 0 \\Leftrightarrow x \\le 1$.<br/>Bình phương 2 vế ta được: $x^2-1 = 1-x \\Leftrightarrow x^2+x-2=0$.<br/>Phương trình có 2 nghiệm $x=1$ và $x=-2$. Cả hai nghiệm đều thỏa mãn điều kiện $x \\le 1$.<br/>Vậy phương trình có 2 nghiệm."
+            },
+            {
+                id: 7,
+                question: "Phương trình $\\sqrt{3x^{2}+3x+1}=2x+3$ có nghiệm là",
+                options: ["A. $x=-8$", "B. $x=1$", "C. $x=-1$", "D. $x=-1; x=-8$"],
+                correct: 2,
+                solution: "Điều kiện: $2x+3 \\ge 0 \\Leftrightarrow x \\ge -1.5$.<br/>Bình phương 2 vế: $3x^2+3x+1 = (2x+3)^2 \\Leftrightarrow 3x^2+3x+1 = 4x^2+12x+9$<br/>$\\Leftrightarrow x^2+9x+8=0 \\Leftrightarrow x=-1$ hoặc $x=-8$.<br/>Đối chiếu điều kiện, $x=-1$ (nhận), $x=-8$ (loại)."
+            },
+            {
+                id: 8,
+                question: "Một véc-tơ pháp tuyến của đường thẳng $2x-3y+6=0$ là",
+                options: [
+                    "A. $\\vec{n_{4}}=(2;-3)$", 
+                    "B. $\\vec{n_{2}}=(2;3)$", 
+                    "C. $\\vec{n_{3}}=(3;2)$", 
+                    "D. $\\vec{n_{1}}=(-3;2)$"
+                ],
+                correct: 0,
+                solution: "Đường thẳng có dạng $ax+by+c=0$ thì có một vectơ pháp tuyến là $\\vec{n}=(a;b)$.<br/>Ở đây $a=2, b=-3$, suy ra $\\vec{n}=(2;-3)$."
+            },
+            {
+                id: 9,
+                question: "Xác định vị trí tương đối của hai đường thẳng $\\Delta_{1}:x-2y+1=0$ và $\\Delta_{2}:-3x+6y-10=0$.",
+                options: [
+                    "A. $\\Delta_{1}$ và $\\Delta_{2}$ cắt nhau và không vuông góc.", 
+                    "B. $\\Delta_{1}$ và $\\Delta_{2}$ trùng nhau.", 
+                    "C. $\\Delta_{1}$ và $\\Delta_{2}$ song song với nhau.", 
+                    "D. $\\Delta_{1}$ và $\\Delta_{2}$ vuông góc với nhau."
+                ],
+                correct: 2,
+                solution: "Ta xét tỉ số các hệ số của 2 đường thẳng: $\\frac{1}{-3} = \\frac{-2}{6} \\neq \\frac{1}{-10}$.<br/>Vì $\\frac{a_1}{a_2} = \\frac{b_1}{b_2} \\neq \\frac{c_1}{c_2}$, hai đường thẳng song song với nhau."
+            },
+            {
+                id: 10,
+                question: "Trong mặt phẳng tọa độ Oxy, cho điểm $B(-1;3)$, $D(7;-1)$. Tìm tọa độ trung điểm I của đoạn BD.",
+                options: [
+                    "A. $I\\left(3;-\\frac{4}{3}\\right)$", 
+                    "B. $I\\left(\\frac{8}{3};-\\frac{4}{3}\\right)$", 
+                    "C. $I(3;1)$", 
+                    "D. $I(4;-2)$"
+                ],
+                correct: 2,
+                solution: "Tọa độ trung điểm $I = \\left( \\frac{-1+7}{2}; \\frac{3+(-1)}{2} \\right) = (3; 1)$."
+            },
+            {
+                id: 11,
+                question: "Trong mặt phẳng tọa độ Oxy, cho hai véc-tơ $\\vec{a}=(3;-1)$ và $\\vec{b}=(3;4)$. Tính tọa độ véc-tơ $\\vec{c}=\\vec{a}+\\vec{b}$.",
+                options: ["A. $\\vec{c}=(3;3)$", "B. $\\vec{c}=(2;7)$", "C. $\\vec{c}=(2;1)$", "D. $\\vec{c}=(6;3)$"],
+                correct: 3,
+                solution: "Tọa độ tổng 2 vectơ là $\\vec{c} = (3+3; -1+4) = (6; 3)$."
+            },
+            {
+                id: 12,
+                question: "Tìm côsin góc giữa hai đường thẳng $\\Delta_{1}:2x+y-1=0$ và $\\Delta_{2}:\\begin{cases}x=2+t\\\\ y=1-t\\end{cases}$.",
+                options: ["A. $\\frac{\\sqrt{10}}{10}$", "B. $\\frac{3}{10}$", "C. $\\frac{3}{5}$", "D. $\\frac{3\\sqrt{10}}{10}$"],
+                correct: 3,
+                solution: "Đường thẳng $\\Delta_1$ có VTPT $\\vec{n_1}=(2;1)$.<br/>Đường thẳng $\\Delta_2$ có VTCP $\\vec{u_2}=(1;-1) \\Rightarrow$ VTPT $\\vec{n_2}=(1;1)$.<br/>$\\cos(\\Delta_1,\\Delta_2) = \\frac{|\\vec{n_1}\\cdot\\vec{n_2}|}{|\\vec{n_1}|\\cdot|\\vec{n_2}|} = \\frac{|2(1)+1(1)|}{\\sqrt{2^2+1^2}\\sqrt{1^2+1^2}} = \\frac{3}{\\sqrt{5}\\sqrt{2}} = \\frac{3}{\\sqrt{10}} = \\frac{3\\sqrt{10}}{10}$."
+            }
+        ];
+
+        const part2Data = [
+            {
+                id: 1,
+                question: "Cho tam thức bậc hai $f(x)$ có đồ thị là một parabol có đỉnh $(2; 2)$, cắt trục hoành tại hai điểm có hoành độ $x=1$ và $x=3$, bề lõm hướng xuống (như hình minh họa bên dưới).<br/><br/> <svg width='200' height='150' viewBox='0 -50 400 300' style='background: white; border: 1px solid #ccc; margin: auto; display: block;'><line x1='50' y1='200' x2='350' y2='200' stroke='black' stroke-width='2'/><line x1='100' y1='250' x2='100' y2='-20' stroke='black' stroke-width='2'/><text x='330' y='220' font-size='20'>x</text><text x='80' y='-10' font-size='20'>y</text><text x='70' y='220' font-size='20'>O</text><text x='150' y='225' font-size='20'>1</text><text x='200' y='225' font-size='20'>2</text><text x='250' y='225' font-size='20'>3</text><text x='80' y='105' font-size='20'>2</text><path d='M 120 280 Q 200 -80 280 280' fill='none' stroke='black' stroke-width='2'/><line x1='100' y1='100' x2='200' y2='100' stroke='black' stroke-dasharray='5,5'/><line x1='200' y1='100' x2='200' y2='200' stroke='black' stroke-dasharray='5,5'/></svg><br/>Các mệnh đề sau đúng hay sai?",
+                statements: [
+                    { text: "a) Tam thức bậc hai $f(x)$ có $\\Delta>0$.", correct: true },
+                    { text: "b) Tam thức bậc hai $f(x)$ có hai nghiệm $x=1$ và $x=3$.", correct: true },
+                    { text: "c) Tam thức bậc hai $f(x)$ có hệ số $a>0$.", correct: false },
+                    { text: "d) Bất phương trình $f(x)>0$ có 3 nghiệm nguyên.", correct: false }
+                ],
+                solution: "a) <b>Đúng</b>. Đồ thị cắt trục hoành tại 2 điểm phân biệt nên phương trình $f(x)=0$ có 2 nghiệm phân biệt, suy ra $\\Delta > 0$.<br/>" +
+                          "b) <b>Đúng</b>. Giao điểm với trục hoành là tại $x=1$ và $x=3$.<br/>" +
+                          "c) <b>Sai</b>. Bề lõm của đồ thị hướng xuống dưới nên hệ số $a < 0$.<br/>" +
+                          "d) <b>Sai</b>. Bất phương trình $f(x)>0$ ứng với phần đồ thị nằm trên trục hoành $\\Rightarrow x \\in (1; 3)$. Trong khoảng này chỉ có đúng 1 nghiệm nguyên là $x=2$."
+            },
+            {
+                id: 2,
+                question: "Cho đường thẳng $\\Delta$ có phương trình $2x+y-1=0$.",
+                statements: [
+                    { text: "a) Một véc-tơ chỉ phương của đường thẳng $\\Delta$ là $\\vec{u}_{\\Delta}=(2;1)$.", correct: false },
+                    { text: "b) Điểm $M(1;-1)$ thuộc đường thẳng $\\Delta$.", correct: true },
+                    { text: "c) Khoảng cách từ điểm $N(2;2)$ đến đường thẳng $\\Delta$ bằng $\\sqrt{5}$.", correct: true },
+                    { text: "d) Đường thẳng đi qua điểm $A(0;1)$ và vuông góc với đường thẳng $\\Delta$ có phương trình là $x-2y-2=0$.", correct: false }
+                ],
+                solution: "a) <b>Sai</b>. Vectơ pháp tuyến $\\vec{n}=(2;1)$. Do đó vectơ chỉ phương phải là $\\vec{u}=(1;-2)$ hoặc $(-1;2)$.<br/>" +
+                          "b) <b>Đúng</b>. Thay tọa độ $M(1;-1)$ vào PT: $2(1) + (-1) - 1 = 0$ (thỏa mãn).<br/>" +
+                          "c) <b>Đúng</b>. $d(N,\\Delta) = \\frac{|2(2)+2-1|}{\\sqrt{2^2+1^2}} = \\frac{5}{\\sqrt{5}} = \\sqrt{5}$.<br/>" +
+                          "d) <b>Sai</b>. Đường thẳng $d \\perp \\Delta$ sẽ nhận VTPT của $\\Delta$ làm VTCP $\\Rightarrow$ VTPT của $d$ là $\\vec{n_d}=(1;-2)$. Đi qua $A(0;1)$ nên PT là: $1(x-0) - 2(y-1) = 0 \\Leftrightarrow x-2y+2=0$ (chứ không phải $x-2y-2=0$)."
+            }
+        ];
+
+        const part3Data = [
+            {
+                id: 1,
+                question: "Một công ty đồ gia dụng sản xuất bình đựng nước thấy rằng khi đơn giá của bình đựng nước là x (nghìn đồng) thì doanh thu R (tính theo đơn vị nghìn đồng) sẽ là $R(x)=-560x^{2}+50000x$. Với đơn giá x là số nguyên lớn nhất của bình đựng nước là bao nhiêu thì doanh thu từ việc bán bình đựng nước vượt mức 1 tỉ đồng?",
+                answer: "59",
+                altAnswer: "59",
+                solution: "1 tỉ đồng = 1 000 000 nghìn đồng.<br/>Ta có bất phương trình: $-560x^2+50000x > 1000000 \\Leftrightarrow 560x^2-50000x+1000000 < 0$.<br/>Bấm máy giải BPT, ta được $30.25 < x < 59.03$.<br/>Vì $x$ là số nguyên lớn nhất thỏa mãn, nên $x = 59$ (nghìn đồng)."
+            },
+            {
+                id: 2,
+                question: "Cho tam giác ABC có phương trình đường thẳng chứa các cạnh AB, AC, BC lần lượt là $x+2y-1=0$; $x+y+2=0$; $2x+3y-5=0$. Tính khoảng cách từ A đến đường thẳng BC (kết quả làm tròn đến hàng phần trăm).",
+                answer: "1.66",
+                altAnswer: "1,66",
+                solution: "Tọa độ điểm A là nghiệm của hệ phương trình giao điểm AB và AC: $\\begin{cases} x+2y-1=0 \\\\ x+y+2=0 \\end{cases}$. Giải hệ ta được $A(-5; 3)$.<br/>Khoảng cách từ A đến đường thẳng BC: $d(A, BC) = \\frac{|2(-5)+3(3)-5|}{\\sqrt{2^2+3^2}} = \\frac{|-10+9-5|}{\\sqrt{13}} = \\frac{6}{\\sqrt{13}} \\approx 1.664...$<br/>Làm tròn đến hàng phần trăm ta được 1.66."
+            },
+            {
+                id: 3,
+                question: "Cho tập hợp $A=\\{1;3;4;5;6;7\\}$. Có bao nhiêu số tự nhiên có 3 chữ số khác nhau và số đó là số chẵn?",
+                answer: "40",
+                altAnswer: "40",
+                solution: "Gọi số cần tìm là $\\overline{abc}$. Vì số này là số chẵn nên chữ số tận cùng $c$ phải thuộc tập $\\{4; 6\\}$.<br/>- Cách chọn $c$: 2 cách.<br/>- Cách chọn 2 chữ số $a, b$ từ 5 chữ số còn lại: $A_5^2 = 20$ cách.<br/>Tổng số các số lập được là: $2 \\times 20 = 40$ số."
+            },
+            {
+                id: 4,
+                question: "Một người đứng ở điểm A trên một bờ sông rộng 300 m, chèo thuyền đến vị trí D, sau đó chạy bộ đến vị trí B cách C một khoảng 800 m như hình bên. Vận tốc chèo thuyền là $6~km/h$, vận tốc chạy bộ là $10~km/h$ và giả sử vận tốc dòng nước không đáng kể. Tính khoảng cách (theo đơn vị mét) từ vị trí C đến D, biết tổng thời gian người đó chèo thuyền và chạy bộ từ A đến B là 7,2 phút.<br/><br/><svg width='300' height='200' viewBox='0 0 400 300' style='background: white; border: 1px solid #ccc; margin: auto; display: block;'><rect x='100' y='50' width='150' height='200' fill='#bce2f5'/><rect x='100' y='30' width='150' height='20' fill='#c2864f'/><rect x='100' y='250' width='150' height='20' fill='#c2864f'/><line x1='100' y1='60' x2='250' y2='60' stroke='black'/><line x1='100' y1='240' x2='250' y2='240' stroke='black'/><text x='75' y='65' font-size='18'>A</text><text x='260' y='65' font-size='18'>C</text><text x='260' y='245' font-size='18'>B</text><text x='260' y='145' font-size='18'>D</text><line x1='90' y1='60' x2='250' y2='140' stroke='black'/><line x1='250' y1='140' x2='250' y2='240' stroke='black' stroke-width='2'/><line x1='90' y1='60' x2='250' y2='240' stroke='black'/><path d='M 100 20 L 250 20 M 100 15 L 100 25 M 250 15 L 250 25' stroke='black'/><text x='150' y='15' font-size='16'>300 m</text><path d='M 280 60 L 280 240 M 275 60 L 285 60 M 275 240 L 285 240' stroke='black'/><text x='290' y='160' font-size='16'>800 m</text></svg>",
+                answer: "225",
+                altAnswer: "225",
+                solution: "Đổi vận tốc ra m/phút: $v_{thuyền} = 6 km/h = 100$ m/phút. $v_{bộ} = 10 km/h = \\frac{500}{3}$ m/phút.<br/>Gọi $CD = x$ (m) ($0 < x < 800$). Chiều dài chèo thuyền $AD = \\sqrt{AC^2+CD^2} = \\sqrt{300^2+x^2}$ m. Chiều dài chạy bộ $DB = 800 - x$ m.<br/>Tổng thời gian $t = t_{AD} + t_{DB} = \\frac{\\sqrt{300^2+x^2}}{100} + \\frac{800-x}{500/3} = 7.2$<br/>$\\Leftrightarrow \\frac{\\sqrt{x^2+90000}}{100} + \\frac{3(800-x)}{500} = \\frac{36}{5} \\Leftrightarrow 5\\sqrt{x^2+90000} + 2400 - 3x = 3600$<br/>$\\Leftrightarrow 5\\sqrt{x^2+90000} = 3x + 1200$<br/>Bình phương 2 vế ta có: $25(x^2+90000) = (3x+1200)^2 \\Leftrightarrow 25x^2 + 2250000 = 9x^2 + 7200x + 1440000$<br/>$\\Leftrightarrow 16x^2 - 7200x + 810000 = 0 \\Leftrightarrow x = 225$ (thỏa). Vậy khoảng cách CD là 225 m."
+            }
+        ];
+
+        const part4Data = [
+            {
+                id: 1,
+                question: "Tìm các giá trị của tham số m để bất phương trình $x^{2}-2(m+1)x+3(m+1)\\ge0$ nghiệm đúng với mọi $x\\in\\mathbb{R}$.",
+                points: 1.0,
+                solution: "Để bất phương trình bậc hai $ax^2+bx+c \\ge 0$ nghiệm đúng với mọi $x \\in \\mathbb{R}$, điều kiện cần và đủ là $\\begin{cases} a > 0 \\\\ \\Delta' \\le 0 \\end{cases}$.<br/>Ta có $a = 1 > 0$ (thỏa mãn).<br/>Xét $\\Delta' = [-(m+1)]^2 - 1 \\cdot 3(m+1) = (m^2+2m+1) - (3m+3) = m^2-m-2$.<br/>Điều kiện $\\Delta' \\le 0 \\Leftrightarrow m^2-m-2 \\le 0 \\Leftrightarrow -1 \\le m \\le 2$.<br/>Vậy với $m \\in [-1; 2]$ thì bất phương trình nghiệm đúng với mọi $x \\in \\mathbb{R}$."
+            },
+            {
+                id: 2,
+                question: "Cho tập hợp $A=\\{0;1;2;3;4;6\\}$ . Hỏi từ tập hợp A có thể lập được bao nhiêu số tự nhiên có 4 chữ số khác nhau và đó là số chia hết cho 5.",
+                points: 1.0,
+                solution: "Gọi số cần tìm là $\\overline{abcd}$. Để $\\overline{abcd}$ chia hết cho 5 thì chữ số tận cùng $d$ phải là 0 hoặc 5.<br/>Tuy nhiên, trong tập hợp $A$ không có số 5, do đó bắt buộc $d = 0$. (Có 1 cách chọn $d$).<br/>Chọn 3 chữ số còn lại ($a, b, c$) từ tập $\\{1; 2; 3; 4; 6\\}$ (gồm 5 số) và sắp xếp chúng vào 3 vị trí. Số cách chọn là một chỉnh hợp chập 3 của 5: $A_5^3 = \\frac{5!}{2!} = 5 \\times 4 \\times 3 = 60$ cách.<br/>Vậy tổng số các số lập được là $1 \\times 60 = 60$ số."
+            },
+            {
+                id: 3,
+                question: "Có hai con tàu cùng chuyển động đều theo đường thẳng ngoài biển. Trên màn hình rađa của trạm điều khiển (được coi như mặt phẳng tọa độ Oxy với đơn bị trên hai trục tính theo km), tàu số 1 chuyển động đều theo hướng đường thẳng $\\Delta$ từ vị trí $A(-5; 4)$ đến vị trí $C(3; -2)$. Tàu số 2 sắp hết nhiên liệu, đang ở vị trí $B(4; 3)$ muốn gặp tàu số 1 để tiếp nhiên liệu. Hỏi tàu số 2 phải đi đoạn đường ngắn nhất là bao nhiêu?",
+                points: 1.0,
+                solution: "Quỹ đạo chuyển động của tàu số 1 là đường thẳng đi qua A và C.<br/>Đoạn đường ngắn nhất mà tàu 2 cần di chuyển chính là khoảng cách từ vị trí B đến đường thẳng $\\Delta$ (chứa đoạn AC).<br/>Ta lập phương trình đường thẳng $\\Delta$:<br/>Vectơ chỉ phương $\\vec{AC} = (3 - (-5); -2 - 4) = (8; -6)$. Suy ra vectơ pháp tuyến $\\vec{n} = (6; 8)$, hay có thể rút gọn thành $\\vec{n} = (3; 4)$.<br/>Đường thẳng $\\Delta$ đi qua $A(-5; 4)$ có phương trình tổng quát: $3(x+5) + 4(y-4) = 0 \\Leftrightarrow 3x+4y-1=0$.<br/>Khoảng cách ngắn nhất: $d(B, \\Delta) = \\frac{|3(4)+4(3)-1|}{\\sqrt{3^2+4^2}} = \\frac{|12+12-1|}{5} = \\frac{23}{5} = 4.6$ (km)."
+            }
+        ];
+
+        const App = () => {
+            const [answersP1, setAnswersP1] = useState({});
+            const [answersP2, setAnswersP2] = useState({});
+            const [answersP3, setAnswersP3] = useState({});
+            const [answersP4, setAnswersP4] = useState({});
+            const [selfScoresP4, setSelfScoresP4] = useState({});
+            const [isSubmitted, setIsSubmitted] = useState(false);
+            const [score, setScore] = useState(0);
+
+            useEffect(() => {
+                if (isSubmitted && window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+                    window.MathJax.typesetPromise().catch(err => console.error(err));
+                }
+            }, [isSubmitted]);
+
+            const handleP1Change = (qId, optionIndex) => {
+                if(isSubmitted) return;
+                setAnswersP1(prev => ({ ...prev, [qId]: optionIndex }));
+            };
+
+            const handleP2Change = (qId, stmtIndex, value) => {
+                if(isSubmitted) return;
+                setAnswersP2(prev => ({
+                    ...prev,
+                    [qId]: { ...(prev[qId] || {}), [stmtIndex]: value }
+                }));
+            };
+
+            const handleP3Change = (qId, value) => {
+                if(isSubmitted) return;
+                setAnswersP3(prev => ({ ...prev, [qId]: value }));
+            };
+
+            const handleP4Change = (qId, value) => {
+                if(isSubmitted) return;
+                setAnswersP4(prev => ({ ...prev, [qId]: value }));
+            };
+
+            const calculateScore = () => {
+                let s = 0;
+                
+                // Phần 1: Mỗi câu đúng 0.25đ (12 câu = 3.0 điểm)
+                part1Data.forEach(q => {
+                    if (answersP1[q.id] === q.correct) s += 0.25;
+                });
+
+                // Phần 2: 4 ý đúng = 1.0đ, 3 ý = 0.5đ, 2 ý = 0.25đ, 1 ý = 0.1đ. (2 câu = 2.0 điểm)
+                part2Data.forEach(q => {
+                    const ans = answersP2[q.id] || {};
+                    let correctCount = 0;
+                    q.statements.forEach((stmt, idx) => {
+                        if (ans[idx] !== undefined && ans[idx] === stmt.correct) {
+                            correctCount++;
+                        }
+                    });
+                    
+                    if (correctCount === 4) s += 1.0;
+                    else if (correctCount === 3) s += 0.5;
+                    else if (correctCount === 2) s += 0.25;
+                    else if (correctCount === 1) s += 0.1;
+                });
+
+                // Phần 3: Mỗi câu đúng 0.5đ (4 câu = 2.0 điểm)
+                part3Data.forEach(q => {
+                    let userAns = (answersP3[q.id] || '').trim();
+                    userAns = userAns.replace(',', '.'); // Chuẩn hóa phân cách thập phân
+                    if (userAns === q.answer || userAns === q.altAnswer) {
+                        s += 0.5;
+                    }
+                });
+
+                // Phần 4: Tự luận 3.0 điểm (Học sinh tự đối chiếu)
+                setScore(s);
+                setIsSubmitted(true);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            const totalScore = score + Object.values(selfScoresP4).reduce((sum, val) => sum + (parseFloat(val) || 0), 0);
+
+            // Using span instead of div prevents block breaking inside labels or inline elements
+            const MathText = ({ content }) => {
+                const spanRef = useRef(null);
+                useEffect(() => {
+                    if (window.MathJax && typeof window.MathJax.typesetPromise === 'function' && spanRef.current) {
+                        window.MathJax.typesetPromise([spanRef.current]).catch(err => console.error(err));
+                    }
+                }, [content]);
+                return <span ref={spanRef} dangerouslySetInnerHTML={{ __html: content }} />;
+            };
+
+            return (
+                <React.Fragment>
+                <div className="max-w-4xl mx-auto p-4 md:p-6 mb-24">
+                    <div className="text-center mb-8 bg-blue-50 border border-blue-200 rounded-lg p-6 shadow-sm">
+                        <h1 className="text-3xl font-bold text-blue-800 uppercase">Đề Ôn Tập Giữa Học Kỳ 2</h1>
+                        <p className="text-lg text-gray-700 font-semibold mt-2">Môn: Toán 10 - Đề Số 1 (THPT Thủ Đức)</p>
+                    </div>
+
+                    {isSubmitted && (
+                        <div className="bg-green-100 border-l-4 border-green-500 text-green-800 p-6 mb-8 rounded shadow-md transform transition-all duration-500">
+                            <h2 className="text-2xl font-bold">Tổng Điểm: <span className="text-4xl text-green-700">{totalScore.toFixed(2)}</span> / 10.0</h2>
+                            <p className="mt-2 text-sm italic text-gray-700">* Hệ thống đã tự động chấm 7.0 điểm trắc nghiệm. Vui lòng tự đối chiếu đáp án và nhập điểm phần Tự Luận ở bên dưới để hoàn thiện tổng điểm 10.</p>
+                        </div>
+                    )}
+
+                    {/* PHẦN I */}
+                    <div className="bg-white p-6 rounded-lg shadow-md mb-8">
+                        <h2 className="text-xl font-bold border-b-2 border-blue-600 pb-2 mb-4 text-blue-800">PHẦN I. Câu trắc nghiệm nhiều phương án (0.25 điểm / câu)</h2>
+                        {part1Data.map((q, idx) => (
+                            <div key={q.id} className="mb-8 border-b border-gray-100 pb-4 last:border-0">
+                                <div className="font-semibold text-lg mb-3">Câu {idx + 1}: <MathText content={q.question} /></div>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    {q.options.map((opt, optIdx) => {
+                                        const isChecked = answersP1[q.id] === optIdx;
+                                        let textClass = "";
+                                        if (isSubmitted) {
+                                            if (optIdx === q.correct) textClass = "correct-text text-green-700 bg-green-50 border-green-300";
+                                            else if (isChecked && optIdx !== q.correct) textClass = "wrong-text text-red-700 bg-red-50 border-red-300";
+                                        }
+
+                                        return (
+                                            <label key={optIdx} className={`flex items-center p-3 rounded-lg border-2 cursor-pointer transition-colors ${isChecked ? 'border-blue-400 bg-blue-50' : 'border-gray-200 hover:bg-gray-50'} ${textClass ? textClass : ''}`}>
+                                                <input 
+                                                    type="radio" 
+                                                    name={`p1-q${q.id}`} 
+                                                    checked={isChecked}
+                                                    onChange={() => handleP1Change(q.id, optIdx)}
+                                                    disabled={isSubmitted}
+                                                    className="w-5 h-5 text-blue-600 focus:ring-blue-500 shrink-0"
+                                                />
+                                                <span className={`ml-3 w-full overflow-x-auto`}><MathText content={opt} /></span>
+                                            </label>
+                                        );
+                                    })}
+                                </div>
+                                {isSubmitted && (
+                                    <div className="mt-4 p-4 bg-yellow-50 border-l-4 border-yellow-400 rounded-r text-gray-800 text-sm shadow-sm">
+                                        <p className="font-bold text-yellow-800 mb-1">Lời giải chi tiết:</p>
+                                        <div className="mt-1"><MathText content={q.solution} /></div>
+                                    </div>
+                                )}
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* PHẦN II */}
+                    <div className="bg-white p-6 rounded-lg shadow-md mb-8">
+                        <h2 className="text-xl font-bold border-b-2 border-blue-600 pb-2 mb-4 text-blue-800">PHẦN II. Câu trắc nghiệm đúng sai (Tối đa 1.0 điểm / câu)</h2>
+                        <p className="text-sm text-gray-600 mb-6 italic bg-gray-50 p-3 rounded">
+                            * Điểm được tính theo số ý trả lời đúng trên mỗi câu hỏi:<br/>
+                            Đúng 4 ý: <strong>1.0đ</strong> | Đúng 3 ý: <strong>0.5đ</strong> | Đúng 2 ý: <strong>0.25đ</strong> | Đúng 1 ý: <strong>0.1đ</strong>.
+                        </p>
+                        {part2Data.map((q, idx) => (
+                            <div key={q.id} className="mb-10 border-b border-gray-200 pb-6 last:border-0">
+                                <div className="font-semibold text-lg mb-4">Câu {idx + 1}: <MathText content={q.question} /></div>
+                                <div className="space-y-3 mt-4">
+                                    {q.statements.map((stmt, stmtIdx) => {
+                                        const val = answersP2[q.id]?.[stmtIdx];
+                                        let stmtClass = "";
+                                        let statusBadge = null;
+                                        if (isSubmitted) {
+                                            if (stmt.correct) stmtClass = "font-semibold text-gray-900";
+                                            if (val === stmt.correct) {
+                                                statusBadge = <span className="text-green-700 px-3 py-1 bg-green-100 rounded-full text-xs uppercase tracking-wider font-bold">✓ Đúng</span>;
+                                            } else if (val !== undefined) {
+                                                statusBadge = <span className="text-red-700 px-3 py-1 bg-red-100 rounded-full text-xs uppercase tracking-wider font-bold">✗ Sai</span>;
+                                            } else {
+                                                statusBadge = <span className="text-gray-500 px-3 py-1 bg-gray-100 rounded-full text-xs uppercase tracking-wider font-bold">Chưa chọn</span>;
+                                            }
+                                        }
+
+                                        return (
+                                            <div key={stmtIdx} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-lg border-2 border-gray-100 bg-gray-50 hover:bg-white hover:border-blue-200 transition-all">
+                                                <div className={`sm:w-3/4 mb-3 sm:mb-0 pr-4 ${stmtClass}`}><MathText content={stmt.text} /></div>
+                                                <div className="flex items-center gap-4 shrink-0">
+                                                    <div className="flex gap-4 font-semibold">
+                                                        <label className="flex items-center cursor-pointer hover:text-blue-600">
+                                                            <input type="radio" checked={val === true} onChange={() => handleP2Change(q.id, stmtIdx, true)} disabled={isSubmitted} className="mr-2 w-5 h-5 text-blue-600 focus:ring-blue-500" /> Đúng
+                                                        </label>
+                                                        <label className="flex items-center cursor-pointer hover:text-red-600">
+                                                            <input type="radio" checked={val === false} onChange={() => handleP2Change(q.id, stmtIdx, false)} disabled={isSubmitted} className="mr-2 w-5 h-5 text-red-600 focus:ring-red-500" /> Sai
+                                                        </label>
+                                                    </div>
+                                                    {isSubmitted && (
+                                                        <div className="ml-4 flex-shrink-0 w-20 text-right">
+                                                            {statusBadge}
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        )
+                                    })}
+                                </div>
+                                {isSubmitted && (
+                                    <div className="mt-5 p-4 bg-yellow-50 border-l-4 border-yellow-400 rounded-r text-gray-800 text-sm shadow-sm">
+                                        <p className="font-bold text-yellow-800 mb-1">Lời giải chi tiết:</p>
+                                        <div className="mt-1"><MathText content={q.solution} /></div>
+                                    </div>
+                                )}
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* PHẦN III */}
+                    <div className="bg-white p-6 rounded-lg shadow-md mb-8">
+                        <h2 className="text-xl font-bold border-b-2 border-blue-600 pb-2 mb-4 text-blue-800">PHẦN III. Câu trắc nghiệm trả lời ngắn (0.5 điểm / câu)</h2>
+                        <p className="text-sm text-gray-600 mb-6 italic bg-gray-50 p-3 rounded">* Điền đáp án cuối cùng vào ô trống. Nếu đáp án là số thập phân, bạn có thể dùng dấu chấm hoặc phẩy (VD: 0.48 hoặc 0,48).</p>
+                        
+                        {part3Data.map((q, idx) => {
+                            const userAns = answersP3[q.id] || '';
+                            let isCorrect = false;
+                            if (isSubmitted) {
+                                let normAns = userAns.trim().replace(',', '.');
+                                isCorrect = (normAns === q.answer || normAns === q.altAnswer);
+                            }
+                            return (
+                                <div key={q.id} className="mb-8 border-b border-gray-100 pb-6 last:border-0">
+                                    <div className="font-semibold text-lg mb-4">Câu {idx + 1}: <MathText content={q.question} /></div>
+                                    <div className="flex flex-col sm:flex-row sm:items-center gap-4 mt-3 bg-gray-50 p-4 rounded-lg border border-gray-200">
+                                        <span className="font-semibold text-gray-700 whitespace-nowrap">Đáp án của bạn:</span>
+                                        <input 
+                                            type="text" 
+                                            value={userAns} 
+                                            onChange={(e) => handleP3Change(q.id, e.target.value)}
+                                            disabled={isSubmitted}
+                                            placeholder="Nhập kết quả..."
+                                            className={`border-2 rounded-lg p-2 w-full sm:w-48 focus:outline-none focus:border-blue-500 shadow-sm transition text-center text-lg font-bold
+                                                ${isSubmitted ? (isCorrect ? 'border-green-500 bg-green-50 text-green-700' : 'border-red-500 bg-red-50 text-red-700') : 'border-gray-300'}`}
+                                        />
+                                        {isSubmitted && (
+                                            isCorrect 
+                                                ? <span className="text-green-600 font-bold bg-green-100 px-3 py-1 rounded-full">✓ Chính xác</span> 
+                                                : <span className="text-red-600 font-bold bg-red-100 px-3 py-1 rounded-full">✗ Sai (Đáp án: {q.answer})</span>
+                                        )}
+                                    </div>
+                                    {isSubmitted && (
+                                        <div className="mt-5 p-4 bg-yellow-50 border-l-4 border-yellow-400 rounded-r text-gray-800 text-sm shadow-sm">
+                                            <p className="font-bold text-yellow-800 mb-1">Lời giải chi tiết:</p>
+                                            <div className="mt-1"><MathText content={q.solution} /></div>
+                                        </div>
+                                    )}
+                                </div>
+                            )
+                        })}
+                    </div>
+
+                    {/* PHẦN IV */}
+                    <div className="bg-white p-6 rounded-lg shadow-md mb-8">
+                        <h2 className="text-xl font-bold border-b-2 border-blue-600 pb-2 mb-4 text-blue-800">PHẦN IV. Tự luận (Mỗi câu 1.0 điểm)</h2>
+                        <p className="text-sm text-gray-600 mb-6 italic bg-gray-50 p-3 rounded">* Ghi chú các bước giải chính vào ô bên dưới. Hệ thống sẽ hiển thị barem điểm và bài giải chi tiết sau khi bạn nộp bài.</p>
+                        
+                        {part4Data.map((q, idx) => {
+                            const userAnsP4 = answersP4[q.id] || '';
+                            return (
+                                <div key={q.id} className="mb-8 border-b border-gray-200 pb-6 last:border-0">
+                                    <div className="font-semibold text-lg mb-4 flex justify-between">
+                                        <span>Câu {idx + 1}: <MathText content={q.question} /></span>
+                                        <span className="text-blue-600 text-sm whitespace-nowrap ml-4">({q.points} điểm)</span>
+                                    </div>
+                                    <textarea 
+                                        rows="5" 
+                                        value={userAnsP4}
+                                        onChange={(e) => handleP4Change(q.id, e.target.value)}
+                                        disabled={isSubmitted}
+                                        className="w-full border-2 border-gray-200 rounded-lg p-4 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 bg-gray-50 text-gray-800" 
+                                        placeholder="Trình bày bài làm của bạn..."
+                                    ></textarea>
+                                    
+                                    {isSubmitted && (
+                                        <div className="mt-5 p-5 bg-indigo-50 border-l-4 border-indigo-500 rounded-r shadow-sm">
+                                            <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 border-b border-indigo-200 pb-3 gap-3">
+                                                <p className="font-bold text-indigo-900 text-lg">Hướng dẫn giải & Barem điểm</p>
+                                                <div className="flex items-center gap-3 bg-white px-3 py-2 rounded-lg border border-indigo-200 shadow-sm">
+                                                    <span className="font-semibold text-indigo-700 text-sm">Điểm tự chấm câu này:</span>
+                                                    <input 
+                                                        type="number" 
+                                                        min="0" 
+                                                        max={q.points} 
+                                                        step="0.25"
+                                                        value={selfScoresP4[q.id] !== undefined ? selfScoresP4[q.id] : ''}
+                                                        onChange={(e) => {
+                                                            let val = parseFloat(e.target.value);
+                                                            if (isNaN(val)) val = '';
+                                                            else if (val < 0) val = 0;
+                                                            else if (val > q.points) val = q.points;
+                                                            setSelfScoresP4(prev => ({...prev, [q.id]: val}))
+                                                        }}
+                                                        className="w-20 p-1 border border-indigo-300 rounded focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 font-bold text-center text-indigo-900"
+                                                        placeholder="0.00"
+                                                    />
+                                                    <span className="font-semibold text-gray-500 text-sm">/ {q.points}</span>
+                                                </div>
+                                            </div>
+                                            <div className="text-gray-800 mt-2">
+                                                <MathText content={q.solution} />
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+                            )
+                        })}
+                    </div>
+
+                </div>
+
+                {/* Footer Bar */}
+                <div className="fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 p-4 shadow-[0_-8px_15px_-3px_rgba(0,0,0,0.1)] flex justify-center z-50">
+                    {!isSubmitted ? (
+                        <button 
+                            onClick={calculateScore} 
+                            className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-12 rounded-full shadow-lg transition transform hover:scale-105 hover:shadow-xl text-lg flex items-center gap-2"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            KẾT THÚC BÀI LÀM
+                        </button>
+                    ) : (
+                        <button 
+                            onClick={() => window.location.reload()} 
+                            className="bg-gray-700 hover:bg-gray-800 text-white font-bold py-3 px-12 rounded-full shadow-lg transition transform hover:scale-105 hover:shadow-xl text-lg flex items-center gap-2"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                            LÀM LẠI ĐỀ NÀY
+                        </button>
+                    )}
+                </div>
+                </React.Fragment>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
